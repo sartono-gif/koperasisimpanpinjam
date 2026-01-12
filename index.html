@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Koperasi SMAN 1 Tolitoli</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+    .menu-active {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: white;
+      border-left: 4px solid #3b82f6;
+    }
+    .card-stat {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    }
+    .scrollbar-custom::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .scrollbar-custom::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    .scrollbar-custom::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .scrollbar-custom::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide-in {
+      animation: slideIn 0.3s ease-out;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full bg-slate-50"><!-- Login Screen -->
+  <div id="login-screen" class="h-full w-full flex items-center justify-center p-4" style="background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);">
+   <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md animate-slide-in">
+    <div class="text-center mb-8">
+     <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-blue-600 to-blue-400 mb-4 shadow-lg">
+      <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+      </svg>
+     </div>
+     <h1 id="login-title" class="text-2xl font-bold text-slate-800 mb-1">Admin Koperasi</h1>
+     <p id="login-subtitle" class="text-slate-600">SMA Negeri 1 Tolitoli</p>
+    </div>
+    <form id="login-form">
+     <div class="space-y-4 mb-6">
+      <div><label class="block text-sm font-semibold text-slate-700 mb-2" for="username">Username</label> <input type="text" id="username" placeholder="Masukkan username" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition">
+      </div>
+      <div><label class="block text-sm font-semibold text-slate-700 mb-2" for="password">Password</label> <input type="password" id="password" placeholder="Masukkan password" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition">
+      </div>
+     </div><button type="submit" id="login-btn" class="w-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-white font-semibold py-3.5 rounded-xl transition-all shadow-lg"> Masuk </button>
+     <div id="login-error" class="hidden mt-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm text-center">
+      Username atau password salah
+     </div>
+    </form>
+    <div class="mt-6 pt-6 border-t border-slate-200 text-center text-sm text-slate-500">
+     <p>Default: admin / admin123</p>
+    </div>
+   </div>
+  </div><!-- Admin Dashboard -->
+  <div id="admin-dashboard" class="hidden h-full w-full flex"><!-- Sidebar -->
+   <aside class="w-72 bg-white border-r border-slate-200 flex flex-col">
+    <div class="p-6 border-b border-slate-200">
+     <div class="flex items-center gap-3">
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-blue-400 flex items-center justify-center shadow-md">
+       <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+       </svg>
+      </div>
+      <div>
+       <h2 id="sidebar-title" class="font-bold text-slate-800">Koperasi SMAN 1</h2>
+       <p class="text-xs text-slate-500">Admin Panel</p>
+      </div>
+     </div>
+    </div>
+    <nav class="flex-1 p-4 overflow-y-auto scrollbar-custom">
+     <div class="space-y-1"><button onclick="showMenu('dashboard')" data-menu="dashboard" class="menu-item w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition menu-active">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+       </svg> Dashboard </button> <button onclick="showMenu('anggota')" data-menu="anggota" class="menu-item w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-slate-600 hover:bg-slate-50 transition">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+       </svg> Data Anggota </button> <button onclick="showMenu('simpanan')" data-menu="simpanan" class="menu-item w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-slate-600 hover:bg-slate-50 transition">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+       </svg> Simpanan </button> <button onclick="showMenu('pinjaman')" data-menu="pinjaman" class="menu-item w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-slate-600 hover:bg-slate-50 transition">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+       </svg> Pinjaman </button> <button onclick="showMenu('angsuran')" data-menu="angsuran" class="menu-item w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-slate-600 hover:bg-slate-50 transition">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+       </svg> Angsuran </button> <button onclick="showMenu('laporan')" data-menu="laporan" class="menu-item w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-slate-600 hover:bg-slate-50 transition">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+       </svg> Laporan Keuangan </button>
+     </div>
+    </nav>
+    <div class="p-4 border-t border-slate-200"><button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-red-600 hover:bg-red-50 transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+      </svg> Keluar </button>
+    </div>
+   </aside><!-- Main Content -->
+   <main class="flex-1 overflow-y-auto scrollbar-custom"><!-- Dashboard View -->
+    <div id="menu-dashboard" class="menu-content p-8">
+     <div class="mb-8">
+      <h1 class="text-3xl font-bold text-slate-800 mb-2">Dashboard</h1>
+      <p class="text-slate-600">Ringkasan data koperasi simpan pinjam</p>
+     </div><!-- Stats Cards -->
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+       <div class="flex items-center justify-between mb-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center">
+         <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+         </svg>
+        </div>
+       </div>
+       <p class="text-slate-600 text-sm mb-1">Total Anggota</p>
+       <p id="stat-anggota" class="text-3xl font-bold text-slate-800">0</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+       <div class="flex items-center justify-between mb-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center">
+         <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+         </svg>
+        </div>
+       </div>
+       <p class="text-slate-600 text-sm mb-1">Total Simpanan</p>
+       <p id="stat-simpanan" class="text-3xl font-bold text-emerald-600">Rp 0</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+       <div class="flex items-center justify-between mb-4">
+        <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center">
+         <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+         </svg>
+        </div>
+       </div>
+       <p class="text-slate-600 text-sm mb-1">Total Pinjaman</p>
+       <p id="stat-pinjaman" class="text-3xl font-bold text-orange-600">Rp 0</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+       <div class="flex items-center justify-between mb-4">
+        <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center">
+         <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+        </div>
+       </div>
+       <p class="text-slate-600 text-sm mb-1">Total Keuntungan</p>
+       <p id="stat-keuntungan" class="text-3xl font-bold text-purple-600">Rp 0</p>
+      </div>
+     </div><!-- Recent Activity -->
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+       <h3 class="text-lg font-bold text-slate-800 mb-4">Transaksi Terbaru</h3>
+       <div id="recent-transactions" class="space-y-3 max-h-80 overflow-y-auto scrollbar-custom">
+        <div class="text-center py-8 text-slate-400">
+         <p>Belum ada transaksi</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+       <h3 class="text-lg font-bold text-slate-800 mb-4">Pinjaman Aktif</h3>
+       <div id="active-loans" class="space-y-3 max-h-80 overflow-y-auto scrollbar-custom">
+        <div class="text-center py-8 text-slate-400">
+         <p>Belum ada pinjaman aktif</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Data Anggota View -->
+    <div id="menu-anggota" class="menu-content hidden p-8">
+     <div class="mb-6 flex items-center justify-between">
+      <div>
+       <h1 class="text-3xl font-bold text-slate-800 mb-2">Data Anggota</h1>
+       <p class="text-slate-600">Kelola data anggota koperasi</p>
+      </div><button onclick="openModalAnggota()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl transition shadow-lg flex items-center gap-2">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+       </svg> Tambah Anggota </button>
+     </div>
+     <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+      <div class="p-4 border-b border-slate-100"><input type="text" id="search-anggota" placeholder="Cari anggota..." onkeyup="searchAnggota()" class="w-full px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+      </div>
+      <div class="overflow-x-auto">
+       <table class="w-full">
+        <thead class="bg-slate-50">
+         <tr>
+          <th class="px-6 py-4 text-left text-xs font-semibold text-slate-600 uppercase">ID</th>
+          <th class="px-6 py-4 text-left text-xs font-semibold text-slate-600 uppercase">Nama</th>
+          <th class="px-6 py-4 text-left text-xs font-semibold text-slate-600 uppercase">Kelas</th>
+          <th class="px-6 py-4 text-left text-xs font-semibold text-slate-600 uppercase">Total Simpanan</th>
+          <th class="px-6 py-4 text-left text-xs font-semibold text-slate-600 uppercase">Total Pinjaman</th>
+          <th class="px-6 py-4 text-left text-xs font-semibold text-slate-600 uppercase">Aksi</th>
+         </tr>
+        </thead>
+        <tbody id="table-anggota" class="divide-y divide-slate-100">
+         <tr>
+          <td colspan="6" class="px-6 py-8 text-center text-slate-400">Belum ada data anggota</td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+     </div>
+    </div><!-- Simpanan View -->
+    <div id="menu-simpanan" class="menu-content hidden p-8">
+     <div class="mb-6 flex items-center justify-between">
+      <div>
+       <h1 class="text-3xl font-bold text-slate-800 mb-2">Data Simpanan</h1>
+       <p class="text-slate-600">Kelola transaksi simpanan anggota</p>
+      </div><button onclick="openModalSimpanan()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3 rounded-xl transition shadow-lg flex items-center gap-2">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+       </svg> Tambah Simpanan </button>
+     </div>
+     <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+      <div id="table-simpanan" class="space-y-3 max-h-96 overflow-y-auto scrollbar-custom">
+       <div class="text-center py-8 text-slate-400">
+        Belum ada data simpanan
+       </div>
+      </div>
+     </div>
+    </div><!-- Pinjaman View -->
+    <div id="menu-pinjaman" class="menu-content hidden p-8">
+     <div class="mb-6 flex items-center justify-between">
+      <div>
+       <h1 class="text-3xl font-bold text-slate-800 mb-2">Data Pinjaman</h1>
+       <p class="text-slate-600">Kelola pinjaman anggota</p>
+      </div><button onclick="openModalPinjaman()" class="bg-orange-600 hover:bg-orange-700 text-white font-semibold px-6 py-3 rounded-xl transition shadow-lg flex items-center gap-2">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+       </svg> Tambah Pinjaman </button>
+     </div>
+     <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+      <div id="table-pinjaman" class="space-y-3 max-h-96 overflow-y-auto scrollbar-custom">
+       <div class="text-center py-8 text-slate-400">
+        Belum ada data pinjaman
+       </div>
+      </div>
+     </div>
+    </div><!-- Angsuran View -->
+    <div id="menu-angsuran" class="menu-content hidden p-8">
+     <div class="mb-6">
+      <h1 class="text-3xl font-bold text-slate-800 mb-2">Data Angsuran</h1>
+      <p class="text-slate-600">Monitor pembayaran angsuran pinjaman</p>
+     </div>
+     <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+      <div id="table-angsuran" class="space-y-4">
+       <div class="text-center py-8 text-slate-400">
+        Belum ada data angsuran
+       </div>
+      </div>
+     </div>
+    </div><!-- Laporan View -->
+    <div id="menu-laporan" class="menu-content hidden p-8">
+     <div class="mb-6">
+      <h1 class="text-3xl font-bold text-slate-800 mb-2">Laporan Keuangan</h1>
+      <p class="text-slate-600">Ringkasan dan analisis keuangan koperasi</p>
+     </div>
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+      <div class="bg-gradient-to-br from-emerald-600 to-emerald-400 rounded-2xl p-6 text-white shadow-lg">
+       <h3 class="text-emerald-100 text-sm mb-2">Total Pemasukan</h3>
+       <p id="laporan-pemasukan" class="text-3xl font-bold mb-4">Rp 0</p>
+       <div class="flex items-center gap-2 text-emerald-100 text-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+        </svg> Dari simpanan &amp; bunga pinjaman
+       </div>
+      </div>
+      <div class="bg-gradient-to-br from-orange-600 to-orange-400 rounded-2xl p-6 text-white shadow-lg">
+       <h3 class="text-orange-100 text-sm mb-2">Total Pengeluaran</h3>
+       <p id="laporan-pengeluaran" class="text-3xl font-bold mb-4">Rp 0</p>
+       <div class="flex items-center gap-2 text-orange-100 text-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
+        </svg> Dari pinjaman yang diberikan
+       </div>
+      </div>
+     </div>
+     <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+      <h3 class="text-lg font-bold text-slate-800 mb-4">Rincian Keuntungan</h3>
+      <div class="space-y-4">
+       <div class="flex items-center justify-between p-4 bg-purple-50 rounded-xl">
+        <div>
+         <p class="text-sm text-slate-600 mb-1">Total Bunga Pinjaman</p>
+         <p id="laporan-bunga" class="text-2xl font-bold text-purple-600">Rp 0</p>
+        </div>
+        <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+         <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+        </div>
+       </div>
+       <div class="p-4 bg-slate-50 rounded-xl">
+        <div class="flex items-center justify-between mb-2"><span class="text-sm font-medium text-slate-600">Saldo Kas</span> <span id="laporan-saldo" class="text-lg font-bold text-slate-800">Rp 0</span>
+        </div>
+        <div class="text-xs text-slate-500">
+         Simpanan - Pinjaman yang Diberikan
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </main>
+  </div><!-- Modal Tambah Anggota -->
+  <div id="modal-anggota" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+   <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto scrollbar-custom">
+    <div class="sticky top-0 bg-white border-b border-slate-200 p-6 flex items-center justify-between">
+     <h2 class="text-xl font-bold text-slate-800">Tambah Anggota Baru</h2><button onclick="closeModalAnggota()" class="text-slate-400 hover:text-slate-600">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+    </div>
+    <form id="form-anggota" class="p-6 space-y-4">
+     <div><label class="block text-sm font-semibold text-slate-700 mb-2" for="anggota-id">ID Anggota</label> <input type="text" id="anggota-id" placeholder="Contoh: A001" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+     </div>
+     <div><label class="block text-sm font-semibold text-slate-700 mb-2" for="anggota-nama">Nama Lengkap</label> <input type="text" id="anggota-nama" placeholder="Nama lengkap anggota" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+     </div>
+     <div><label class="block text-sm font-semibold text-slate-700 mb-2" for="anggota-kelas">Kelas</label> <input type="text" id="anggota-kelas" placeholder="Contoh: X IPA 1" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+     </div>
+     <div><label class="block text-sm font-semibold text-slate-700 mb-2" for="anggota-telp">No. Telepon</label> <input type="tel" id="anggota-telp" placeholder="08123456789" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+     </div>
+     <div><label class="block text-sm font-semibold text-slate-700 mb-2" for="anggota-alamat">Alamat</label> <textarea id="anggota-alamat" rows="3" placeholder="Alamat lengkap" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+     </div><button type="submit" id="btn-submit-anggota" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition"> Simpan Anggota </button>
+    </form>
+   </div>
+  </div><!-- Modal Tambah Simpanan -->
+  <div id="modal-simpanan" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+   <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full">
+    <div class="border-b border-slate-200 p-6 flex items-center justify-between">
+     <h2 class="text-xl font-bold text-slate-800">Tambah Simpanan</h2><button onclick="closeModalSimpanan()" class="text-slate-400 hover:text-slate-600">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+    </div>
+    <form id="form-simpanan" class="p-6 space-y-4">
+     <div><label class="block text-sm font-semibold text-slate-700 mb-2" for="simpanan-anggota">Pilih Anggota</label> <select id="simpanan-anggota" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none"> <option value="">-- Pilih Anggota --</option> </select>
+     </div>
+     <div><label class="block text-sm font-semibold text-slate-700 mb-2" for="simpanan-jumlah">Jumlah Simpanan</label> <input type="number" id="simpanan-jumlah" placeholder="Jumlah dalam Rupiah" min="1000" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
+     </div>
+     <div><label class="block text-sm font-semibold text-slate-700 mb-2" for="simpanan-ket">Keterangan</label> <input type="text" id="simpanan-ket" placeholder="Simpanan wajib/sukarela" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
+     </div><button type="submit" id="btn-submit-simpanan" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl transition"> Simpan Transaksi </button>
+    </form>
+   </div>
+  </div><!-- Modal Tambah Pinjaman -->
+  <div id="modal-pinjaman" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+   <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto scrollbar-custom">
+    <div class="sticky top-0 bg-white border-b border-slate-200 p-6 flex items-center justify-between">
+     <h2 class="text-xl font-bold text-slate-800">Tambah Pinjaman</h2><button onclick="closeModalPinjaman()" class="text-slate-400 hover:text-slate-600">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+    </div>
+    <form id="form-pinjaman" class="p-6 space-y-4">
+     <div><label class="block text-sm font-semibold text-slate-700 mb-2" for="pinjaman-anggota">Pilih Anggota</label> <select id="pinjaman-anggota" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-orange-500 outline-none"> <option value="">-- Pilih Anggota --</option> </select>
+     </div>
+     <div><label class="block text-sm font-semibold text-slate-700 mb-2" for="pinjaman-jumlah">Jumlah Pinjaman</label> <input type="number" id="pinjaman-jumlah" placeholder="Jumlah dalam Rupiah" min="100000" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-orange-500 outline-none">
+     </div>
+     <div><label class="block text-sm font-semibold text-slate-700 mb-2" for="pinjaman-bunga">Bunga (% per tahun)</label> <input type="number" id="pinjaman-bunga" placeholder="Contoh: 10" min="0" step="0.1" value="10" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-orange-500 outline-none">
+     </div>
+     <div><label class="block text-sm font-semibold text-slate-700 mb-2" for="pinjaman-durasi">Durasi (bulan)</label> <input type="number" id="pinjaman-durasi" placeholder="Lama cicilan" min="1" max="36" value="12" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-orange-500 outline-none">
+     </div>
+     <div><label class="block text-sm font-semibold text-slate-700 mb-2" for="pinjaman-ket">Keperluan</label> <input type="text" id="pinjaman-ket" placeholder="Keperluan pinjaman" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-orange-500 outline-none">
+     </div>
+     <div class="p-4 bg-orange-50 rounded-xl">
+      <p class="text-sm text-slate-600 mb-1">Angsuran per bulan:</p>
+      <p id="preview-angsuran" class="text-xl font-bold text-orange-600">Rp 0</p>
+     </div><button type="submit" id="btn-submit-pinjaman" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 rounded-xl transition"> Proses Pinjaman </button>
+    </form>
+   </div>
+  </div><!-- Modal Bayar Angsuran -->
+  <div id="modal-bayar-angsuran" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+   <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full">
+    <div class="border-b border-slate-200 p-6 flex items-center justify-between">
+     <h2 class="text-xl font-bold text-slate-800">Bayar Angsuran</h2><button onclick="closeModalBayarAngsuran()" class="text-slate-400 hover:text-slate-600">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+    </div>
+    <div class="p-6">
+     <div class="mb-4 p-4 bg-slate-50 rounded-xl">
+      <p class="text-sm text-slate-600 mb-1">Anggota:</p>
+      <p id="bayar-nama" class="font-semibold text-slate-800 mb-3">-</p>
+      <p class="text-sm text-slate-600 mb-1">Angsuran per bulan:</p>
+      <p id="bayar-angsuran" class="text-xl font-bold text-blue-600">Rp 0</p>
+     </div><button onclick="confirmBayarAngsuran()" id="btn-confirm-bayar" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition"> Konfirmasi Pembayaran </button>
+    </div>
+   </div>
+  </div><!-- Toast -->
+  <div id="toast" class="fixed bottom-4 right-4 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+   <div class="bg-slate-800 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3">
+    <svg id="toast-icon" class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+    </svg><span id="toast-message" class="font-medium">Berhasil!</span>
+   </div>
+  </div>
+  <script>
+    // State
+    let allData = [];
+    let isLoggedIn = false;
+    let currentBayarLoanId = null;
+
+    // Default Config
+    const defaultConfig = {
+      app_title: 'Koperasi Simpan Pinjam',
+      school_name: 'SMA Negeri 1 Tolitoli',
+      admin_username: 'admin',
+      footer_text: '© 2024 Koperasi SMAN 1 Tolitoli',
+      primary_color: '#2563eb',
+      secondary_color: '#10b981',
+      background_color: '#f8fafc',
+      text_color: '#0f172a',
+      accent_color: '#f97316'
+    };
+
+    // Utility Functions
+    function formatRupiah(num) {
+      return 'Rp ' + new Intl.NumberFormat('id-ID').format(num || 0);
+    }
+
+    function formatDate(dateStr) {
+      const date = new Date(dateStr);
+      return date.toLocaleDateString('id-ID', { 
+        day: 'numeric', 
+        month: 'short', 
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function showToast(message, isSuccess = true) {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toast-icon');
+      const msg = document.getElementById('toast-message');
+      
+      msg.textContent = message;
+      icon.className = isSuccess ? 'w-6 h-6 text-emerald-400' : 'w-6 h-6 text-red-400';
+      
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3000);
+    }
+
+    // Auth Functions
+    function login(username, password) {
+      const validUsername = window.elementSdk?.config?.admin_username || defaultConfig.admin_username;
+      if (username === validUsername && password === 'admin123') {
+        isLoggedIn = true;
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('admin-dashboard').classList.remove('hidden');
+        showToast('Selamat datang, Admin!');
+        updateDashboard();
+      } else {
+        document.getElementById('login-error').classList.remove('hidden');
+      }
+    }
+
+    function logout() {
+      isLoggedIn = false;
+      document.getElementById('admin-dashboard').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      showToast('Anda telah keluar');
+    }
+
+    // Menu Navigation
+    function showMenu(menuName) {
+      document.querySelectorAll('.menu-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.menu-item').forEach(el => {
+        el.classList.remove('menu-active');
+        el.classList.add('text-slate-600', 'hover:bg-slate-50');
+      });
+      
+      const menuEl = document.getElementById(`menu-${menuName}`);
+      const btnEl = document.querySelector(`[data-menu="${menuName}"]`);
+      
+      if (menuEl) menuEl.classList.remove('hidden');
+      if (btnEl) {
+        btnEl.classList.add('menu-active');
+        btnEl.classList.remove('text-slate-600', 'hover:bg-slate-50');
+      }
+      
+      if (menuName === 'dashboard') updateDashboard();
+      if (menuName === 'anggota') renderAnggota();
+      if (menuName === 'simpanan') renderSimpanan();
+      if (menuName === 'pinjaman') renderPinjaman();
+      if (menuName === 'angsuran') renderAngsuran();
+      if (menuName === 'laporan') renderLaporan();
+    }
+
+    // Data Calculations
+    function getAnggota() {
+      return allData.filter(d => d.type === 'anggota');
+    }
+
+    function getSimpanan() {
+      return allData.filter(d => d.type === 'simpanan');
+    }
+
+    function getPinjaman() {
+      return allData.filter(d => d.type === 'pinjaman');
+    }
+
+    function getAngsuran() {
+      return allData.filter(d => d.type === 'angsuran');
+    }
+
+    function calculateMemberSavings(memberId) {
+      return getSimpanan()
+        .filter(s => s.member_id === memberId)
+        .reduce((sum, s) => sum + (s.amount || 0), 0);
+    }
+
+    function calculateMemberLoan(memberId) {
+      return getPinjaman()
+        .filter(p => p.member_id === memberId && p.status === 'active')
+        .reduce((sum, p) => sum + (p.remaining || 0), 0);
+    }
+
+    function calculateTotalInterest() {
+      return getPinjaman().reduce((sum, p) => {
+        const principal = p.amount || 0;
+        const rate = (p.interest_rate || 0) / 100;
+        const duration = (p.duration_months || 0) / 12;
+        return sum + (principal * rate * duration);
+      }, 0);
+    }
+
+    // Dashboard
+    function updateDashboard() {
+      const anggota = getAnggota();
+      const simpanan = getSimpanan();
+      const pinjaman = getPinjaman();
+      
+      const totalSimpanan = simpanan.reduce((sum, s) => sum + (s.amount || 0), 0);
+      const totalPinjaman = pinjaman.reduce((sum, p) => sum + (p.amount || 0), 0);
+      const totalKeuntungan = calculateTotalInterest();
+      
+      document.getElementById('stat-anggota').textContent = anggota.length;
+      document.getElementById('stat-simpanan').textContent = formatRupiah(totalSimpanan);
+      document.getElementById('stat-pinjaman').textContent = formatRupiah(totalPinjaman);
+      document.getElementById('stat-keuntungan').textContent = formatRupiah(totalKeuntungan);
+      
+      // Recent transactions
+      const recentTrans = [...simpanan, ...pinjaman].sort((a, b) => 
+        new Date(b.date) - new Date(a.date)
+      ).slice(0, 5);
+      
+      const transHtml = recentTrans.length > 0 ? recentTrans.map(t => `
+        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+          <div class="w-10 h-10 rounded-lg ${t.type === 'simpanan' ? 'bg-emerald-100 text-emerald-600' : 'bg-orange-100 text-orange-600'} flex items-center justify-center font-semibold">
+            ${t.type === 'simpanan' ? '💰' : '💳'}
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="font-semibold text-slate-800 text-sm truncate">${t.member_name || '-'}</p>
+            <p class="text-xs text-slate-500">${formatDate(t.date)}</p>
+          </div>
+          <p class="font-bold ${t.type === 'simpanan' ? 'text-emerald-600' : 'text-orange-600'} text-sm">${formatRupiah(t.amount)}</p>
+        </div>
+      `).join('') : '<div class="text-center py-8 text-slate-400"><p>Belum ada transaksi</p></div>';
+      
+      document.getElementById('recent-transactions').innerHTML = transHtml;
+      
+      // Active loans
+      const activeLoans = pinjaman.filter(p => p.status === 'active').slice(0, 5);
+      const loansHtml = activeLoans.length > 0 ? activeLoans.map(p => `
+        <div class="p-3 bg-slate-50 rounded-xl">
+          <div class="flex items-center justify-between mb-2">
+            <p class="font-semibold text-slate-800 text-sm">${p.member_name || '-'}</p>
+            <span class="text-xs px-2 py-1 bg-orange-100 text-orange-700 rounded-full">Aktif</span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-600">Sisa: ${formatRupiah(p.remaining || 0)}</span>
+            <span class="text-slate-500">${p.duration_months || 0} bulan</span>
+          </div>
+        </div>
+      `).join('') : '<div class="text-center py-8 text-slate-400"><p>Belum ada pinjaman aktif</p></div>';
+      
+      document.getElementById('active-loans').innerHTML = loansHtml;
+    }
+
+    // Anggota Functions
+    function openModalAnggota() {
+      document.getElementById('modal-anggota').classList.remove('hidden');
+      document.getElementById('modal-anggota').classList.add('flex');
+    }
+
+    function closeModalAnggota() {
+      document.getElementById('modal-anggota').classList.add('hidden');
+      document.getElementById('modal-anggota').classList.remove('flex');
+      document.getElementById('form-anggota').reset();
+    }
+
+    function renderAnggota() {
+      const anggota = getAnggota();
+      const tbody = document.getElementById('table-anggota');
+      
+      if (anggota.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="px-6 py-8 text-center text-slate-400">Belum ada data anggota</td></tr>';
+        return;
+      }
+      
+      tbody.innerHTML = anggota.map(a => {
+        const totalSavings = calculateMemberSavings(a.member_id);
+        const totalLoan = calculateMemberLoan(a.member_id);
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="px-6 py-4 text-sm font-semibold text-slate-800">${a.member_id || '-'}</td>
+            <td class="px-6 py-4 text-sm text-slate-800">${a.member_name || '-'}</td>
+            <td class="px-6 py-4 text-sm text-slate-600">${a.class || '-'}</td>
+            <td class="px-6 py-4 text-sm font-semibold text-emerald-600">${formatRupiah(totalSavings)}</td>
+            <td class="px-6 py-4 text-sm font-semibold text-orange-600">${formatRupiah(totalLoan)}</td>
+            <td class="px-6 py-4">
+              <button onclick="deleteAnggota('${a.__backendId}')" class="text-red-500 hover:text-red-700 text-sm font-medium">
+                Hapus
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      
+      updateAnggotaSelects();
+    }
+
+    function updateAnggotaSelects() {
+      const anggota = getAnggota();
+      const options = anggota.map(a => 
+        `<option value="${a.member_id}">${a.member_name} (${a.member_id})</option>`
+      ).join('');
+      
+      document.getElementById('simpanan-anggota').innerHTML = '<option value="">-- Pilih Anggota --</option>' + options;
+      document.getElementById('pinjaman-anggota').innerHTML = '<option value="">-- Pilih Anggota --</option>' + options;
+    }
+
+    function searchAnggota() {
+      const query = document.getElementById('search-anggota').value.toLowerCase();
+      const rows = document.querySelectorAll('#table-anggota tr');
+      
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(query) ? '' : 'none';
+      });
+    }
+
+    async function deleteAnggota(id) {
+      const item = allData.find(d => d.__backendId === id);
+      if (!item) return;
+      
+      const result = await window.dataSdk.delete(item);
+      if (result.isOk) {
+        showToast('Anggota berhasil dihapus');
+      } else {
+        showToast('Gagal menghapus anggota', false);
+      }
+    }
+
+    // Simpanan Functions
+    function openModalSimpanan() {
+      document.getElementById('modal-simpanan').classList.remove('hidden');
+      document.getElementById('modal-simpanan').classList.add('flex');
+    }
+
+    function closeModalSimpanan() {
+      document.getElementById('modal-simpanan').classList.add('hidden');
+      document.getElementById('modal-simpanan').classList.remove('flex');
+      document.getElementById('form-simpanan').reset();
+    }
+
+    function renderSimpanan() {
+      const simpanan = getSimpanan().sort((a, b) => new Date(b.date) - new Date(a.date));
+      const container = document.getElementById('table-simpanan');
+      
+      if (simpanan.length === 0) {
+        container.innerHTML = '<div class="text-center py-8 text-slate-400">Belum ada data simpanan</div>';
+        return;
+      }
+      
+      container.innerHTML = simpanan.map(s => `
+        <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-xl hover:bg-slate-100 transition">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center text-2xl">💰</div>
+          <div class="flex-1">
+            <p class="font-semibold text-slate-800">${s.member_name || '-'}</p>
+            <p class="text-sm text-slate-600">${s.member_id || ''} • ${s.description || '-'}</p>
+            <p class="text-xs text-slate-400 mt-1">${formatDate(s.date)}</p>
+          </div>
+          <div class="text-right">
+            <p class="font-bold text-emerald-600 text-lg">${formatRupiah(s.amount)}</p>
+            <button onclick="deleteSimpanan('${s.__backendId}')" class="text-xs text-red-500 hover:text-red-700 mt-1">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function deleteSimpanan(id) {
+      const item = allData.find(d => d.__backendId === id);
+      if (!item) return;
+      
+      const result = await window.dataSdk.delete(item);
+      if (result.isOk) {
+        showToast('Simpanan berhasil dihapus');
+      } else {
+        showToast('Gagal menghapus simpanan', false);
+      }
+    }
+
+    // Pinjaman Functions
+    function openModalPinjaman() {
+      document.getElementById('modal-pinjaman').classList.remove('hidden');
+      document.getElementById('modal-pinjaman').classList.add('flex');
+    }
+
+    function closeModalPinjaman() {
+      document.getElementById('modal-pinjaman').classList.add('hidden');
+      document.getElementById('modal-pinjaman').classList.remove('flex');
+      document.getElementById('form-pinjaman').reset();
+      document.getElementById('preview-angsuran').textContent = 'Rp 0';
+    }
+
+    function calculateInstallment() {
+      const amount = parseFloat(document.getElementById('pinjaman-jumlah').value) || 0;
+      const rate = parseFloat(document.getElementById('pinjaman-bunga').value) || 0;
+      const duration = parseInt(document.getElementById('pinjaman-durasi').value) || 1;
+      
+      const totalInterest = amount * (rate / 100) * (duration / 12);
+      const totalAmount = amount + totalInterest;
+      const installment = totalAmount / duration;
+      
+      document.getElementById('preview-angsuran').textContent = formatRupiah(installment);
+    }
+
+    function renderPinjaman() {
+      const pinjaman = getPinjaman().sort((a, b) => new Date(b.date) - new Date(a.date));
+      const container = document.getElementById('table-pinjaman');
+      
+      if (pinjaman.length === 0) {
+        container.innerHTML = '<div class="text-center py-8 text-slate-400">Belum ada data pinjaman</div>';
+        return;
+      }
+      
+      container.innerHTML = pinjaman.map(p => {
+        const progress = ((p.paid_amount || 0) / (p.amount || 1)) * 100;
+        return `
+          <div class="p-4 bg-slate-50 rounded-xl">
+            <div class="flex items-start justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center text-2xl">💳</div>
+                <div>
+                  <p class="font-semibold text-slate-800">${p.member_name || '-'}</p>
+                  <p class="text-sm text-slate-600">${p.member_id || ''}</p>
+                </div>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full ${p.status === 'active' ? 'bg-orange-100 text-orange-700' : 'bg-emerald-100 text-emerald-700'}">
+                ${p.status === 'active' ? 'Aktif' : 'Lunas'}
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mb-3">
+              <div class="p-3 bg-white rounded-lg">
+                <p class="text-xs text-slate-600 mb-1">Jumlah Pinjaman</p>
+                <p class="font-bold text-slate-800">${formatRupiah(p.amount)}</p>
+              </div>
+              <div class="p-3 bg-white rounded-lg">
+                <p class="text-xs text-slate-600 mb-1">Sisa Pinjaman</p>
+                <p class="font-bold text-orange-600">${formatRupiah(p.remaining)}</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-xs text-slate-600 mb-2">
+              <div>Bunga: ${p.interest_rate}%</div>
+              <div>Durasi: ${p.duration_months} bulan</div>
+              <div>Angsuran: ${formatRupiah(p.installment_amount)}</div>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2 mb-2">
+              <div class="bg-orange-500 h-2 rounded-full transition-all" style="width: ${progress}%"></div>
+            </div>
+            <p class="text-xs text-slate-500">${formatDate(p.date)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Angsuran Functions
+    function renderAngsuran() {
+      const pinjaman = getPinjaman().filter(p => p.status === 'active');
+      const container = document.getElementById('table-angsuran');
+      
+      if (pinjaman.length === 0) {
+        container.innerHTML = '<div class="text-center py-8 text-slate-400">Belum ada data angsuran</div>';
+        return;
+      }
+      
+      container.innerHTML = pinjaman.map(p => {
+        const paid = p.paid_amount || 0;
+        const total = p.amount || 0;
+        const remaining = p.remaining || 0;
+        const progress = (paid / total) * 100;
+        
+        return `
+          <div class="p-5 bg-slate-50 rounded-xl">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <p class="font-bold text-slate-800 mb-1">${p.member_name || '-'}</p>
+                <p class="text-sm text-slate-600">ID: ${p.member_id || '-'}</p>
+              </div>
+              <button onclick="openBayarAngsuran('${p.__backendId}')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition">
+                Bayar Angsuran
+              </button>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-3 mb-4">
+              <div class="p-3 bg-white rounded-lg text-center">
+                <p class="text-xs text-slate-600 mb-1">Total Pinjaman</p>
+                <p class="font-bold text-slate-800 text-sm">${formatRupiah(total)}</p>
+              </div>
+              <div class="p-3 bg-white rounded-lg text-center">
+                <p class="text-xs text-slate-600 mb-1">Sudah Dibayar</p>
+                <p class="font-bold text-emerald-600 text-sm">${formatRupiah(paid)}</p>
+              </div>
+              <div class="p-3 bg-white rounded-lg text-center">
+                <p class="text-xs text-slate-600 mb-1">Sisa</p>
+                <p class="font-bold text-orange-600 text-sm">${formatRupiah(remaining)}</p>
+              </div>
+            </div>
+            
+            <div class="mb-2">
+              <div class="flex items-center justify-between text-xs text-slate-600 mb-1">
+                <span>Progress Pembayaran</span>
+                <span class="font-semibold">${progress.toFixed(1)}%</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-3">
+                <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-3 rounded-full transition-all" style="width: ${progress}%"></div>
+              </div>
+            </div>
+            
+            <div class="flex items-center justify-between text-sm mt-3 pt-3 border-t border-slate-200">
+              <span class="text-slate-600">Angsuran/bulan:</span>
+              <span class="font-bold text-blue-600">${formatRupiah(p.installment_amount)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openBayarAngsuran(loanId) {
+      const loan = allData.find(d => d.__backendId === loanId);
+      if (!loan) return;
+      
+      currentBayarLoanId = loanId;
+      document.getElementById('bayar-nama').textContent = loan.member_name || '-';
+      document.getElementById('bayar-angsuran').textContent = formatRupiah(loan.installment_amount);
+      
+      document.getElementById('modal-bayar-angsuran').classList.remove('hidden');
+      document.getElementById('modal-bayar-angsuran').classList.add('flex');
+    }
+
+    function closeModalBayarAngsuran() {
+      currentBayarLoanId = null;
+      document.getElementById('modal-bayar-angsuran').classList.add('hidden');
+      document.getElementById('modal-bayar-angsuran').classList.remove('flex');
+    }
+
+    async function confirmBayarAngsuran() {
+      if (!currentBayarLoanId) return;
+      
+      const loan = allData.find(d => d.__backendId === currentBayarLoanId);
+      if (!loan) return;
+      
+      const btn = document.getElementById('btn-confirm-bayar');
+      btn.textContent = 'Memproses...';
+      btn.disabled = true;
+      
+      const newPaidAmount = (loan.paid_amount || 0) + (loan.installment_amount || 0);
+      const newRemaining = (loan.remaining || loan.amount) - (loan.installment_amount || 0);
+      
+      loan.paid_amount = newPaidAmount;
+      loan.remaining = Math.max(0, newRemaining);
+      
+      if (loan.remaining <= 0) {
+        loan.status = 'paid';
+      }
+      
+      const result = await window.dataSdk.update(loan);
+      
+      btn.textContent = 'Konfirmasi Pembayaran';
+      btn.disabled = false;
+      
+      if (result.isOk) {
+        showToast('Pembayaran angsuran berhasil dicatat');
+        closeModalBayarAngsuran();
+      } else {
+        showToast('Gagal mencatat pembayaran', false);
+      }
+    }
+
+    // Laporan Functions
+    function renderLaporan() {
+      const simpanan = getSimpanan();
+      const pinjaman = getPinjaman();
+      
+      const totalPemasukan = simpanan.reduce((sum, s) => sum + (s.amount || 0), 0);
+      const totalPengeluaran = pinjaman.reduce((sum, p) => sum + (p.amount || 0), 0);
+      const totalBunga = calculateTotalInterest();
+      const saldoKas = totalPemasukan - totalPengeluaran + totalBunga;
+      
+      document.getElementById('laporan-pemasukan').textContent = formatRupiah(totalPemasukan);
+      document.getElementById('laporan-pengeluaran').textContent = formatRupiah(totalPengeluaran);
+      document.getElementById('laporan-bunga').textContent = formatRupiah(totalBunga);
+      document.getElementById('laporan-saldo').textContent = formatRupiah(saldoKas);
+    }
+
+    // Form Handlers
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      login(username, password);
+    });
+
+    document.getElementById('form-anggota').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      if (allData.length >= 999) {
+        showToast('Batas maksimal 999 data tercapai', false);
+        return;
+      }
+      
+      const btn = document.getElementById('btn-submit-anggota');
+      btn.textContent = 'Menyimpan...';
+      btn.disabled = true;
+      
+      const data = {
+        type: 'anggota',
+        member_id: document.getElementById('anggota-id').value,
+        member_name: document.getElementById('anggota-nama').value,
+        class: document.getElementById('anggota-kelas').value,
+        phone: document.getElementById('anggota-telp').value,
+        address: document.getElementById('anggota-alamat').value,
+        join_date: new Date().toISOString(),
+        total_savings: 0,
+        total_loan: 0
+      };
+      
+      const result = await window.dataSdk.create(data);
+      
+      btn.textContent = 'Simpan Anggota';
+      btn.disabled = false;
+      
+      if (result.isOk) {
+        showToast('Anggota berhasil ditambahkan');
+        closeModalAnggota();
+      } else {
+        showToast('Gagal menambahkan anggota', false);
+      }
+    });
+
+    document.getElementById('form-simpanan').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      if (allData.length >= 999) {
+        showToast('Batas maksimal 999 data tercapai', false);
+        return;
+      }
+      
+      const btn = document.getElementById('btn-submit-simpanan');
+      btn.textContent = 'Menyimpan...';
+      btn.disabled = true;
+      
+      const memberId = document.getElementById('simpanan-anggota').value;
+      const anggota = getAnggota().find(a => a.member_id === memberId);
+      
+      const data = {
+        type: 'simpanan',
+        member_id: memberId,
+        member_name: anggota?.member_name || '',
+        amount: parseFloat(document.getElementById('simpanan-jumlah').value),
+        description: document.getElementById('simpanan-ket').value || 'Simpanan',
+        date: new Date().toISOString(),
+        status: 'success'
+      };
+      
+      const result = await window.dataSdk.create(data);
+      
+      btn.textContent = 'Simpan Transaksi';
+      btn.disabled = false;
+      
+      if (result.isOk) {
+        showToast('Simpanan berhasil dicatat');
+        closeModalSimpanan();
+      } else {
+        showToast('Gagal mencatat simpanan', false);
+      }
+    });
+
+    document.getElementById('form-pinjaman').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      if (allData.length >= 999) {
+        showToast('Batas maksimal 999 data tercapai', false);
+        return;
+      }
+      
+      const btn = document.getElementById('btn-submit-pinjaman');
+      btn.textContent = 'Memproses...';
+      btn.disabled = true;
+      
+      const memberId = document.getElementById('pinjaman-anggota').value;
+      const anggota = getAnggota().find(a => a.member_id === memberId);
+      const amount = parseFloat(document.getElementById('pinjaman-jumlah').value);
+      const rate = parseFloat(document.getElementById('pinjaman-bunga').value);
+      const duration = parseInt(document.getElementById('pinjaman-durasi').value);
+      
+      const totalInterest = amount * (rate / 100) * (duration / 12);
+      const totalAmount = amount + totalInterest;
+      const installment = totalAmount / duration;
+      
+      const data = {
+        type: 'pinjaman',
+        member_id: memberId,
+        member_name: anggota?.member_name || '',
+        amount: amount,
+        interest_rate: rate,
+        duration_months: duration,
+        installment_amount: installment,
+        remaining: totalAmount,
+        paid_amount: 0,
+        description: document.getElementById('pinjaman-ket').value || 'Pinjaman',
+        date: new Date().toISOString(),
+        status: 'active'
+      };
+      
+      const result = await window.dataSdk.create(data);
+      
+      btn.textContent = 'Proses Pinjaman';
+      btn.disabled = false;
+      
+      if (result.isOk) {
+        showToast('Pinjaman berhasil diproses');
+        closeModalPinjaman();
+      } else {
+        showToast('Gagal memproses pinjaman', false);
+      }
+    });
+
+    // Event Listeners
+    document.getElementById('pinjaman-jumlah').addEventListener('input', calculateInstallment);
+    document.getElementById('pinjaman-bunga').addEventListener('input', calculateInstallment);
+    document.getElementById('pinjaman-durasi').addEventListener('input', calculateInstallment);
+
+    // Data Handler
+    const dataHandler = {
+      onDataChanged(data) {
+        allData = data;
+        if (isLoggedIn) {
+          const currentMenu = document.querySelector('.menu-item.menu-active')?.dataset.menu;
+          if (currentMenu === 'dashboard') updateDashboard();
+          if (currentMenu === 'anggota') renderAnggota();
+          if (currentMenu === 'simpanan') renderSimpanan();
+          if (currentMenu === 'pinjaman') renderPinjaman();
+          if (currentMenu === 'angsuran') renderAngsuran();
+          if (currentMenu === 'laporan') renderLaporan();
+        }
+      }
+    };
+
+    // Element SDK Config
+    async function onConfigChange(config) {
+      const loginTitle = document.getElementById('login-title');
+      const loginSubtitle = document.getElementById('login-subtitle');
+      const sidebarTitle = document.getElementById('sidebar-title');
+      
+      if (loginTitle) loginTitle.textContent = config.app_title || defaultConfig.app_title;
+      if (loginSubtitle) loginSubtitle.textContent = config.school_name || defaultConfig.school_name;
+      if (sidebarTitle) sidebarTitle.textContent = (config.app_title || defaultConfig.app_title).substring(0, 15);
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['app_title', config.app_title || defaultConfig.app_title],
+        ['school_name', config.school_name || defaultConfig.school_name],
+        ['admin_username', config.admin_username || defaultConfig.admin_username],
+        ['footer_text', config.footer_text || defaultConfig.footer_text]
+      ]);
+    }
+
+    // Initialize
+    async function init() {
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues
+        });
+      }
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          showToast('Gagal menghubungkan ke database', false);
+        }
+      }
+    }
+
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bca8b1140cb37b5',t:'MTc2ODE5ODc3Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
